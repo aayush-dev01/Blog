@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karta Initiative | Scholar Stories & Insights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #fca000;
+            --gold-dark: #d48500;
+            --gold-light: #ffb833;
+            --gold-pale: #fff8ec;
+            --gold-wash: #fff3db;
+            --white: #ffffff;
+            --off-white: #fafaf9;
+            --light-gray: #f5f4f1;
+            --medium-gray: #e8e6e0;
+            --dark-gray: #5c5a55;
+            --text: #2d2b28;
+            --text-light: #6b6760;
+            --text-muted: #999590;
+            --border: #ede9e0;
+            --border-light: #f2efe8;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.03);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.07), 0 5px 15px rgba(0,0,0,0.03);
+            --shadow-xl: 0 30px 70px rgba(0,0,0,0.09), 0 10px 25px rgba(0,0,0,0.04);
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--gold-pale);
+            color: var(--gold-dark);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d0ccc5;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            padding: 0 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .header.scrolled .header-inner {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold), #e89600);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            box-shadow: 0 4px 12px rgba(252, 160, 0, 0.22);
+            transition: var(--transition-fast);
+        }
+
+        .logo-group:hover .logo-mark {
+            transform: scale(1.04);
+            box-shadow: 0 6px 18px rgba(252, 160, 0, 0.3);
+        }
+
+        .logo-wordmark {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.3px;
+            line-height: 1;
+        }
+
+        .logo-accent {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+            letter-spacing: 0.2px;
+            position: relative;
+            padding: 0.35rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+
+        .nav-links a:hover {
+            color: #1a1a1a;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-donate {
+            background: var(--gold) !important;
+            color: white !important;
+            padding: 0.7rem 1.8rem !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            transition: var(--transition-smooth) !important;
+            letter-spacing: 0.3px !important;
+            box-shadow: 0 3px 12px rgba(252, 160, 0, 0.18);
+        }
+        .btn-donate:hover {
+            background: var(--gold-dark) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(252, 160, 0, 0.28) !important;
+        }
+        .btn-donate::after {
+            display: none !important;
+        }
+
+        /* ==================== HERO FEATURED ==================== */
+        .hero-featured {
+            margin-top: 76px;
+            background: var(--white);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            min-height: 580px;
+        }
+
+        .featured-image-wrap {
+            position: relative;
+            overflow: hidden;
+            min-height: 580px;
+            background: var(--light-gray);
+        }
+
+        .featured-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease;
+        }
+
+        .featured-grid:hover .featured-image-wrap img {
+            transform: scale(1.04);
+        }
+
+        .featured-content-wrap {
+            padding: 5rem 4.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--white);
+            position: relative;
+        }
+
+        .accent-line {
+            width: 48px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin-bottom: 2.5rem;
+        }
+
+        .badge-featured {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gold-pale);
+            color: var(--gold-dark);
+            padding: 0.45rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 1.8rem;
+            width: fit-content;
+            border: 1px solid #ffe4b0;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.5); }
+        }
+
+        .featured-content-wrap h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.7rem;
+            font-weight: 700;
+            line-height: 1.18;
+            color: #1a1a1a;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .featured-excerpt {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            line-height: 1.85;
+            margin-bottom: 2.2rem;
+        }
+
+        .featured-attribution {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .avatar-gold {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffb833, var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 14px rgba(252, 160, 0, 0.25);
+        }
+
+        .attribution-text .attribution-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+        }
+        .attribution-text .attribution-detail {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .btn-story {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #1a1a1a;
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: var(--transition-smooth);
+            width: fit-content;
+            letter-spacing: 0.3px;
+        }
+        .btn-story i {
+            transition: transform 0.3s ease;
+        }
+        .btn-story:hover {
+            background: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+        .btn-story:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ==================== IMPACT BAR ==================== */
+        .impact-bar {
+            background: #1a1a1a;
+            padding: 4.5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-bar-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(252, 160, 0, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rotate-glow 25s linear infinite;
+        }
+        @keyframes rotate-glow {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .impact-row {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-stat {
+            text-align: center;
+        }
+
+        .impact-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            background: linear-gradient(180deg, #ffb833 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.6rem;
+        }
+
+        .impact-suffix {
+            font-size: 1.8rem;
+            font-weight: 300;
+        }
+
+        .impact-label {
+            font-size: 0.78rem;
+            color: #888;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        /* ==================== SECTION HEADERS ==================== */
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 7rem 3rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.73rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+        }
+        .section-eyebrow::before,
+        .section-eyebrow::after {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-description {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            font-family: 'Source Serif 4', serif;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ==================== STORIES GRID ==================== */
+        .stories-section {
+            background: var(--off-white);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .story-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: var(--transition-bounce);
+            box-shadow: var(--shadow-xs);
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+        }
+        .story-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .story-card-media {
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+        .story-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.8s ease;
+        }
+        .story-card:hover .story-card-media img {
+            transform: scale(1.06);
+        }
+
+        .story-card-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(8px);
+            padding: 0.35rem 0.9rem;
+            border-radius: 100px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gold-dark);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .story-card-duration {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .story-card-body {
+            padding: 1.8rem 2rem;
+        }
+
+        .story-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+            transition: color 0.3s ease;
+        }
+        .story-card:hover .story-card-body h3 {
+            color: var(--gold-dark);
+        }
+
+        .story-card-body p {
+            font-family: 'Source Serif 4', serif;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-card-footer {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .avatar-sm {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gold-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-size: 0.78rem;
+            border: 2px solid var(--gold-wash);
+        }
+
+        .footer-info .footer-name {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: #1a1a1a;
+        }
+        .footer-info .footer-detail {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .story-card-arrow {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            width: 38px;
+            height: 38px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 14px rgba(252, 160, 0, 0.28);
+        }
+        .story-card:hover .story-card-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ==================== QUOTE DIVIDER ==================== */
+        .quote-divider {
+            padding: 6rem 3rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-glyph {
+            font-family: 'Playfair Display', serif;
+            font-size: 9rem;
+            color: var(--gold-pale);
+            position: absolute;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            line-height: 1;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: #1a1a1a;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        .quote-credit {
+            margin-top: 1.8rem;
+            color: var(--gold-dark);
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        /* ==================== BLOG GRID ==================== */
+        .blog-section {
+            background: var(--white);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--off-white);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: var(--transition-bounce);
+            box-shadow: var(--shadow-xs);
+            border: 1px solid var(--border-light);
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .blog-card-media {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        .blog-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.8s ease;
+        }
+        .blog-card:hover .blog-card-media img {
+            transform: scale(1.06);
+        }
+
+        .blog-card-body {
+            padding: 1.8rem 2rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+        .blog-meta .blog-date-dot {
+            color: var(--gold);
+            font-size: 0.5rem;
+            margin-right: 0.4rem;
+        }
+
+        .blog-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.8rem;
+            line-height: 1.35;
+            transition: color 0.3s ease;
+        }
+        .blog-card:hover .blog-card-body h3 {
+            color: var(--gold-dark);
+        }
+
+        .blog-card-body p {
+            color: var(--text-light);
+            font-size: 0.88rem;
+            line-height: 1.75;
+            margin-bottom: 1.4rem;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .blog-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.82rem;
+            transition: var(--transition-fast);
+            letter-spacing: 0.3px;
+        }
+        .blog-link i {
+            transition: transform 0.3s ease;
+            font-size: 0.7rem;
+        }
+        .blog-link:hover {
+            color: var(--gold-dark);
+        }
+        .blog-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ==================== NEWSLETTER ==================== */
+        .newsletter-section {
+            background: linear-gradient(180deg, #1a1a1a 0%, #22201d 100%);
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(252, 160, 0, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .newsletter-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .newsletter-inner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .newsletter-inner p {
+            color: #999;
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.7rem;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.95rem 1.3rem;
+            border: 1px solid #3a3835;
+            background: rgba(255,255,255,0.04);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+        .newsletter-form input:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.07);
+        }
+        .newsletter-form input::placeholder {
+            color: #666;
+        }
+
+        .newsletter-form button {
+            padding: 0.95rem 1.8rem;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .newsletter-form button:hover {
+            background: var(--gold-dark);
+            box-shadow: 0 10px 28px rgba(252, 160, 0, 0.28);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: #141412;
+            color: #888;
+            padding: 5rem 3rem 1.5rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .footer-brand-desc {
+            font-size: 0.88rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-heading {
+            color: white;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s ease;
+        }
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-donate-link {
+            color: var(--gold) !important;
+            font-weight: 600;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 0.3rem;
+        }
+
+        .social-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .social-icon:hover {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-image-wrap {
+                min-height: 400px;
+            }
+            .featured-content-wrap {
+                padding: 3rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .impact-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+            .section-heading {
+                font-size: 2.2rem;
+            }
+            .quote-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            .impact-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+            .impact-value {
+                font-size: 2.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .section-container {
+                padding: 4rem 1.5rem;
+            }
+            .featured-content-wrap {
+                padding: 2rem 1.5rem;
+            }
+            .featured-content-wrap h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo-group">
+                <div class="logo-mark">K</div>
+                <span class="logo-wordmark">KARTA<span class="logo-accent">.</span></span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Stories</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Impact</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#" class="btn-donate">Donate</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO FEATURED STORY ==================== -->
+    <section class="hero-featured">
+        <div class="featured-grid">
+            <div class="featured-image-wrap">
+                <img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Scholar portrait">
+            </div>
+            <div class="featured-content-wrap">
+                <div class="accent-line"></div>
+                <span class="badge-featured">
+                    <span class="badge-dot"></span> Featured Scholar Story
+                </span>
+                <h1>From a Village Classroom to a Global University</h1>
+                <p class="featured-excerpt">The first girl from her village to attend university, Priya secured a 100% scholarship through Karta's mentorship program. Today, she's pursuing economics at a premier institution.</p>
+                <div class="featured-attribution">
+                    <div class="avatar-gold">PK</div>
+                    <div class="attribution-text">
+                        <div class="attribution-name">Priya Kumari</div>
+                        <div class="attribution-detail">Karta Scholar · Batch 2024 · Maharashtra</div>
+                    </div>
+                </div>
+                <a href="#" class="btn-story">Read Priya's Full Story <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== IMPACT BAR ==================== -->
+    <section class="impact-bar">
+        <div class="impact-bar-glow"></div>
+        <div class="impact-row">
+            <div class="impact-stat">
+                <span class="impact-value">16</span>
+                <span class="impact-label">States & Union Territories</span>
+            </div>
+            <div class="impact-stat">
+                <span class="impact-value">500<span class="impact-suffix">+</span></span>
+                <span class="impact-label">Scholars Supported</span>
+            </div>
+            <div class="impact-stat">
+                <span class="impact-value">4,000<span class="impact-suffix">+</span></span>
+                <span class="impact-label">Partner Schools</span>
+            </div>
+            <div class="impact-stat">
+                <span class="impact-value">5</span>
+                <span class="impact-label">Global University Partners</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SCHOLAR STORIES ==================== -->
+    <section class="stories-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-eyebrow">Scholar Experiences</span>
+                <h2 class="section-heading">Stories of Transformation</h2>
+                <p class="section-description">Real journeys of first-generation learners who dared to dream beyond their circumstances</p>
+            </div>
+            
+            <div class="stories-grid">
+                <!-- Story 1 -->
+                <article class="story-card">
+                    <div class="story-card-media">
+                        <img src="https://images.pexels.com/photos/5905713/pexels-photo-5905713.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Scholar">
+                        <span class="story-card-tag">Scholar Journey</span>
+                        <span class="story-card-duration">8 min read</span>
+                    </div>
+                    <div class="story-card-body">
+                        <h3>Breaking Generational Barriers: First Graduate of the Family</h3>
+                        <p>Growing up in a small town in Uttar Pradesh, Rahul never imagined he'd study at a top-tier university. Karta's sustained support changed everything.</p>
+                        <div class="story-card-footer">
+                            <div class="avatar-sm">RK</div>
+                            <div class="footer-info">
+                                <div class="footer-name">Rahul Kumar</div>
+                                <div class="footer-detail">Engineering Scholar · Batch 2023</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-card-arrow"><i class="fas fa-arrow-right"></i></div>
+                </article>
+
+                <!-- Story 2 -->
+                <article class="story-card">
+                    <div class="story-card-media">
+                        <img src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Scholar">
+                        <span class="story-card-tag">Mentorship Impact</span>
+                        <span class="story-card-duration">6 min read</span>
+                    </div>
+                    <div class="story-card-body">
+                        <h3>The Mentor Who Changed Everything: A Medical Dream Realized</h3>
+                        <p>A chance connection with a Karta mentor helped Anjali navigate the complex medical entrance process. She's now in her final year of MBBS.</p>
+                        <div class="story-card-footer">
+                            <div class="avatar-sm">AS</div>
+                            <div class="footer-info">
+                                <div class="footer-name">Anjali Sharma</div>
+                                <div class="footer-detail">Medical Scholar · Batch 2022</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-card-arrow"><i class="fas fa-arrow-right"></i></div>
+                </article>
+
+                <!-- Story 3 -->
+                <article class="story-card">
+                    <div class="story-card-media">
+                        <img src="https://images.pexels.com/photos/6936087/pexels-photo-6936087.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Scholar">
+                        <span class="story-card-tag">Career Success</span>
+                        <span class="story-card-duration">7 min read</span>
+                    </div>
+                    <div class="story-card-body">
+                        <h3>From JNV Classroom to Corporate Leadership</h3>
+                        <p>Karta's career readiness program helped Vikram secure a placement at a leading multinational. He now mentors current Karta scholars on professional growth.</p>
+                        <div class="story-card-footer">
+                            <div class="avatar-sm">VS</div>
+                            <div class="footer-info">
+                                <div class="footer-name">Vikram Singh</div>
+                                <div class="footer-detail">Management Scholar · Batch 2021</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-card-arrow"><i class="fas fa-arrow-right"></i></div>
+                </article>
+
+                <!-- Story 4 -->
+                <article class="story-card">
+                    <div class="story-card-media">
+                        <img src="https://images.pexels.com/photos/8926820/pexels-photo-8926820.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Scholar">
+                        <span class="story-card-tag">Global Education</span>
+                        <span class="story-card-duration">9 min read</span>
+                    </div>
+                    <div class="story-card-body">
+                        <h3>A Full Scholarship Abroad: Meera's International Journey</h3>
+                        <p>Through Karta's university partnership network, Meera secured a 100% scholarship to study liberal arts at a world-renowned institution.</p>
+                        <div class="story-card-footer">
+                            <div class="avatar-sm">MP</div>
+                            <div class="footer-info">
+                                <div class="footer-name">Meera Patel</div>
+                                <div class="footer-detail">Liberal Arts Scholar · Batch 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-card-arrow"><i class="fas fa-arrow-right"></i></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUOTE DIVIDER ==================== -->
+    <section class="quote-divider">
+        <div class="quote-glyph">"</div>
+        <p class="quote-text">Potential is everywhere, opportunity is not. Our scholars prove that access to education transforms not just individuals, but entire communities.</p>
+        <p class="quote-credit">— Karta Initiative</p>
+    </section>
+
+    <!-- ==================== BLOG POSTS ==================== -->
+    <section class="blog-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-eyebrow">Latest Insights</span>
+                <h2 class="section-heading">From the Blog</h2>
+                <p class="section-description">Deep dives into education access, mentorship models, and social impact</p>
+            </div>
+            
+            <div class="blog-grid">
+                <!-- Blog 1 -->
+                <article class="blog-card">
+                    <div class="blog-card-media">
+                        <img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Blog">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span><span class="blog-date-dot">●</span> May 20, 2026</span>
+                            <span>8 min read</span>
+                        </div>
+                        <h3>Why Long-Term Mentorship Matters More Than Scholarships Alone</h3>
+                        <p>Financial support opens doors, but sustained mentorship ensures students thrive. Here's how Karta's model creates lasting change.</p>
+                        <a href="#" class="blog-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Blog 2 -->
+                <article class="blog-card">
+                    <div class="blog-card-media">
+                        <img src="https://images.pexels.com/photos/5905713/pexels-photo-5905713.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Blog">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span><span class="blog-date-dot">●</span> May 15, 2026</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3>Inside Karta's 4,000-School Network: Partnerships That Scale</h3>
+                        <p>From Jawahar Navodaya Vidyalayas to Eklavya Model Schools, our network reaches India's most underserved regions.</p>
+                        <a href="#" class="blog-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Blog 3 -->
+                <article class="blog-card">
+                    <div class="blog-card-media">
+                        <img src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Blog">
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            <span><span class="blog-date-dot">●</span> May 10, 2026</span>
+                            <span>7 min read</span>
+                        </div>
+                        <h3>University to Workplace: Preparing First-Generation Learners for Careers</h3>
+                        <p>The final phase of Karta's support model ensures scholars transition smoothly from campus to corporate with confidence.</p>
+                        <a href="#" class="blog-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER ==================== -->
+    <section class="newsletter-section">
+        <div class="newsletter-glow"></div>
+        <div class="newsletter-inner">
+            <h2>Stay Inspired</h2>
+            <p>Get the latest scholar stories, impact updates, and insights delivered to your inbox.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand-name">KARTA.</div>
+                <p class="footer-brand-desc">Equalizing access to higher education for girls, first-generation learners, and youth from marginalized communities across India.</p>
+                <div class="social-row">
+                    <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" title="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Scholar Stories</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Our Approach</a></li>
+                    <li><a href="#">Partner Schools</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-heading">About</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Our Mission</a></li>
+                    <li><a href="#">Impact</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-heading">Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="#">info@karta-initiative.org</a></li>
+                    <li><a href="#">India</a></li>
+                    <li><a href="#" class="footer-donate-link">Donate Now →</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Karta Initiative India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 30);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
